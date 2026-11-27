@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeLoop - 3 in 1</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff}
+.app{max-width:420px;margin:0 auto;min-height:100vh;background:#111;position:relative;overflow:hidden}
+.screen{display:none;padding:20px;padding-bottom:80px;min-height:100vh}
+.screen.active{display:block}
+.logo{text-align:center;font-size:32px;font-weight:900;margin:20px 0}
+.logo span{color:#fe2c55}
+.sub{text-align:center;color:#aaa;margin-bottom:20px}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#222;color:#fff;font-size:16px}
+button{width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}
+.btn-pink{background:#fe2c55;color:#fff}
+.btn-dark{background:#333;color:#fff;margin-top:10px}
+.step{font-size:13px;color:#fe2c55;text-align:center;margin-bottom:10px}
+.terms{font-size:13px;color:#aaa;background:#1a1a1a;padding:12px;border-radius:12px;margin:10px 0}
+.terms a{color:#fe2c55}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#ccc;margin:10px 0}
+.check input{width:18px;height:18px;margin:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.tabs{display:flex;gap:18px;justify-content:center;font-weight:700;margin:10px 0}
+.tabs .active{border-bottom:3px solid #fe2c55;padding-bottom:4px}
+.video{height:420px;background:linear-gradient(180deg,#ff5a8a,#7b2cff,#00c2ff);border-radius:20px;display:flex;align-items:flex-end;justify-content:space-between;padding:15px;position:relative}
+.video-info h3{margin-bottom:5px}
+.video-info p{font-size:13px;color:#eee}
+.side{display:flex;flex-direction:column;gap:16px;text-align:center;font-size:22px}
+.side small{font-size:11px;display:block}
+.profile{text-align:center;padding:15px}
+.avatar{width:90px;height:90px;border-radius:50%;background:#fe2c55;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:40px}
+.stats{display:flex;justify-content:space-around;margin:15px 0}
+.stats b{display:block;font-size:18px}
+.stats span{font-size:12px;color:#aaa}
+.camera{height:420px;background:#222;border-radius:20px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:15px}
+.cam-top{display:flex;justify-content:space-between;font-size:13px}
+.cam-tools{display:flex;flex-direction:column;gap:12px;position:absolute;right:15px;top:60px;text-align:center;font-size:20px}
+.cam-tools small{font-size:10px;display:block}
+.record-row{display:flex;justify-content:center;align-items:center;gap:15px}
+.rec{width:75px;height:75px;border-radius:50%;background:#fe2c55;border:5px solid #fff}
+.time{display:flex;justify-content:center;gap:15px;font-size:13px;margin:10px 0}
+.filters{display:flex;gap:10px;overflow-x:auto;padding:10px 0}
+.filter{min-width:60px;text-align:center}
+.filter div{width:55px;height:55px;border-radius:50%;background:#444;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:24px}
+.filter.active div{border:3px solid #fe2c55}
+.notif{padding:12px;background:#1c1c1c;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.notif small{color:#aaa}
+.follow{background:#fe2c55;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:13px;width:auto}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#000;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #222;font-size:22px}
+.bottom span{cursor:pointer;text-align:center;font-size:11px}
+.bottom span b{display:block;font-size:20px}
+.security{font-size:13px;background:#0f3d1e;padding:12px;border-radius:12px;margin:10px 0;color:#8affb0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- 1 LOGIN STEP BY STEP -->
+<div class="screen active" id="s1">
+<div class="logo">Vibe<span>Loop</span></div>
+<p class="sub">3 in 1 - Video • Chat • Snap</p>
+<div class="step">Step 1 of 8 - Login</div>
+<input placeholder="Phone / Email">
+<input placeholder="Password - must get letter + number" type="password">
+<div class="security">🔒 Security: Strong Password + 2-Step Verification + Login Alert - Hard to Hack</div>
+<div class="terms"><b>Terms & Conditions</b><br>By continuing you agree to our Terms, Privacy Policy & Community Guidelines. We protect your data, we no go sell am. No hate, respect everybody.</div>
+<label class="check"><input type="checkbox"> I Agree to Terms & Conditions and Privacy Policy</label>
+<button class="btn-pink" onclick="go('s2')">Continue →</button>
+<button class="btn-dark">Continue with Google</button>
+<button class="btn-dark">Continue with Facebook</button>
+</div>
+
+<!-- 2 VERIFY + USERNAME + DOB + COUNTRY -->
+<div class="screen" id="s2">
+<div class="logo">Vibe<span>Loop</span></div>
+<div class="step">Step 2 of 8 - Verify Code</div>
+<input placeholder="Enter 6-digit code sent to your phone">
+<button class="btn-pink" onclick="go('s3')">Verify →</button>
+</div>
+
+<div class="screen" id="s3">
+<div class="logo">Vibe<span>Loop</span></div>
+<div class="step">Step 3 of 8 - Username</div>
+<input placeholder="@username e.g @mannyfunds">
+<div class="step">Step 4 of 8 - Date of Birth</div>
+<input type="date">
+<div class="step">Step 5 of 8 - Country / Region</div>
+<select><option>Nigeria</option><option>Ghana</option><option>USA</option><option>UK</option><option>Other</option></select>
+<button class="btn-pink" onclick="go('s4')">Continue →</button>
+</div>
+
+<!-- 4 INTERESTS + PHOTO -->
+<div class="screen" id="s4">
+<div class="logo">Vibe<span>Loop</span></div>
+<div class="step">Step 6 of 8 - Pick Interests</div>
+<div class="filters"><div class="filter"><div>🎵</div>Music</div><div class="filter"><div>😂</div>Comedy</div><div class="filter"><div>⚽</div>Sports</div><div class="filter"><div>💃</div>Dance</div></div>
+<div class="step">Step 7 of 8 - Profile Photo</div>
+<input type="file">
+<div class="step">Step 8 of 8 - Done!</div>
+<button class="btn-pink" onclick="go('home')">Finish → Go to Home</button>
+</div>
+
+<!-- 5 HOME RICH -->
+<div class="screen" id="home">
+<div class="topbar"><b>VibeLoop</b><span>🔍</span></div>
+<div class="tabs"><span class="active">Video</span><span>Chat</span><span>Snap</span></div>
+<div class="video">
+<div class="video-info"><h3>@mannyfunds</h3><p>Welcome to VibeLoop 🔥 #vibeloop</p><p>🎵 Original Sound</p></div>
+<div class="side"><div>❤️<small>0</small></div><div>💬<small>0</small></div><div>↗️<small>0</small></div><div>🔖<small>0</small></div></div>
+</div>
+<div class="profile"><div class="avatar">M</div><h3>@mannyfunds</h3><div class="stats"><div><b>0</b><span>Following</span></div><div><b>0</b><span>Followers</span></div><div><b>0</b><span>Likes</span></div></div></div>
+<button class="btn-pink" onclick="go('camera')">+ Create Video</button>
+</div>
+
+<!-- 6 CAMERA -->
+<div class="screen" id="camera">
+<div class="topbar"><b>🎵 Add sound</b><span>✖️</span></div>
+<div class="camera"><div class="cam-top"><span>10m</span><span>60s</span><span>15s</span><span>PHOTO</span><span>TEXT</span></div>
+<div class="cam-tools"><div>🔄<small>Flip</small></div><div>⚡<small>Flash</small></div><div>⏱️<small>Timer</small></div><div>✨<small>Filter</small></div><div>😊<small>Beauty</small></div></div>
+<div class="record-row"><span>🖼️</span><div class="rec" onclick="go('edit')"></div><span>➡️</span></div>
+</div>
+<div class="tabs"><span>LIVE</span><span class="active">CAMERA</span><span>CREATE</span></div>
+<p style="text-align:center;color:#aaa;font-size:13px">Press RED button to record →</p>
+</div>
+
+<!-- 7 FILTER / EDIT -->
+<div class="screen" id="edit">
+<div class="topbar"><b>Edit</b><span>Next →</span></div>
+<div class="video"><div class="video-info"><p>Your video preview</p></div><div class="side"><div>Aa</div><div>😊</div><div>✨</div></div></div>
+<p style="margin:10px 0">Filters:</p>
+<div class="filters">
+<div class="filter active"><div>🙂</div>Normal</div><div class="filter"><div>🌞</div>Warm</div><div class="filter"><div>✨</div>Dreamy</div><div class="filter"><div>📷</div>Retro</div><div class="filter"><div>⬛</div>B&W</div>
+</div>
+<button class="btn-dark">AutoCut</button>
+<button class="btn-pink" onclick="go('post')">Your Story / Next →</button>
+</div>
+
+<!-- 8 POST -->
+<div class="screen" id="post">
+<h2>Post</h2>
+<textarea placeholder="Add description..."></textarea>
+<input placeholder="# Hashtags">
+<input placeholder="@ Mention">
+<input placeholder="Add link">
+<div class="notif"><span>Filter: Dreamy Black</span><span>✨</span></div>
+<div class="notif"><span>Everyone can view this post</span><span>›</span></div>
+<div class="notif"><span>More options</span><span>›</span></div>
+<div class="notif"><span>Share to</span><span>›</span></div>
+<div style="display:flex;gap:10px"><button class="btn-dark">Drafts</button><button class="btn-pink" onclick="go('notif')">Post</button></div>
+</div>
+
+<!-- 9 NOTIFICATIONS -->
+<div class="screen" id="notif">
+<h2>Notifications</h2>
+<div class="tabs"><span class="active">System</span><span>Activity</span></div>
+<div class="notif"><span><b>Creator updates</b><br><small>Perfect for your creative style - Trending now</small></span><span>›</span></div>
+<div class="notif"><span><b>LIVE</b><br><small>LIVE Studio access renewed for 180 days</small></span><span>›</span></div>
+<div class="notif"><span><b>Account updates</b><br><small>Your account is secure 🔒</small></span><span>›</span></div>
+<h3 style="margin:15px 0 5px">Activity</h3>
+<div class="notif"><span><b>New follower</b><br><small>Someone liked your video</small></span><button class="follow">Follow back</button></div>
+<div class="notif"><span><b>Suggested accounts</b><br><small>People you may know</small></span><button class="follow">Follow</button></div>
+<button class="btn-pink" onclick="go('home')">Back to Home</button>
+</div>
+
+<div class="bottom">
+<span onclick="go('home')"><b>🏠</b>Home</span>
+<span onclick="go('notif')"><b>🔔</b>Inbox</span>
+<span onclick="go('camera')"><b>➕</b>Create</span>
+<span onclick="go('notif')"><b>💬</b>Chat</span>
+<span onclick="go('home')"><b>👤</b>Me</span>
+</div>
+
+</div>
+<script>
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+</script>
+</body>
+</html>
