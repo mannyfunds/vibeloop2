@@ -3,130 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VibeLoop</title>
+<title>VibeLoop - Clean Like TikTok</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#000;color:#fff}
 .app{max-width:420px;margin:0 auto;min-height:100vh;background:#000;position:relative}
 .screen{display:none;min-height:100vh;padding-bottom:60px}
 .screen.active{display:block}
-input{width:100%;padding:14px;margin:8px 0;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:#fff}
+input,textarea{width:100%;padding:14px;margin:8px 0;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:#fff}
 button{width:100%;padding:14px;border:none;border-radius:8px;font-weight:700;cursor:pointer}
 .btn-pink{background:#fe2c55;color:#fff}
 .btn-white{background:#fff;color:#000;margin:8px 0}
 .center{padding:24px;text-align:center}
 .logo{font-size:36px;font-weight:900;margin:30px 0 10px}
 .logo span{color:#fe2c55}
-.err{color:#ff4d4d;background:#3a0a0a;padding:10px;border-radius:8px;display:none;margin:10px 0}
-.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;gap:14px;padding:14px;z-index:10;font-weight:700;font-size:14px}
-.top span{opacity:.6}
-.top span.on{opacity:1;border-bottom:2px solid #fff;padding-bottom:4px}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:center;gap:16px;padding:14px;z-index:10;font-weight:700}
+.top span{opacity:.6}.top span.on{opacity:1;border-bottom:2px solid #fff;padding-bottom:4px}
 .feed{height:100vh;position:relative;display:flex;align-items:flex-end;padding:15px;padding-bottom:80px;justify-content:space-between}
+.feed video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .feed .info{position:relative;z-index:2}
-.feed .side{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center}
-.side div{font-size:28px;cursor:pointer}
-.side small{font-size:12px;display:block;font-weight:700}
-.avatar2{width:50px;height:50px;border-radius:50%;background:#fe2c55;display:flex;align-items:center;justify-content:center;font-size:22px;position:relative}
+.feed .side{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+.side div{font-size:26px;cursor:pointer}
+.side small{font-size:11px;display:block;font-weight:700}
+.avatar2{width:48px;height:48px;border-radius:50%;background:#fe2c55;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative}
 .plus{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:#fe2c55;color:#fff;width:20px;height:20px;border-radius:50%;font-size:14px;line-height:20px}
-.profile-head{padding:20px;background:#fff;color:#000}
-.avatar{width:90px;height:90px;border-radius:50%;background:#ddd;float:right;display:flex;align-items:center;justify-content:center;font-size:35px;color:#000}
-.stats{display:flex;gap:20px;margin:10px 0}
-.stats b{display:block}
-.stats span{font-size:13px;color:#888}
-.bio-btn{background:#eee;color:#000;padding:8px 12px;border-radius:20px;font-size:13px;width:auto;display:inline-block}
 .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;color:#000;display:flex;justify-content:space-around;padding:8px 0;z-index:30}
 .bottom span{cursor:pointer;text-align:center;font-size:11px}
 .bottom span b{display:block;font-size:22px}
 .bottom .plus2{background:#000;color:#fff;border-radius:10px;padding:2px 16px;font-size:22px;border:2px solid #fe2c55}
 .card{background:#111;padding:14px;border-radius:12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}
 .follow{background:#fe2c55;color:#fff;border:none;padding:8px 14px;border-radius:6px;width:auto}
+.tag{background:#222;padding:8px 14px;border-radius:20px;display:inline-block;margin:4px;font-size:13px}
+.sec{color:#888;font-size:12px;margin:20px 0 5px}
 </style>
 </head>
 <body>
 <div class="app">
 
-<!-- LOGIN - NO NAME SHOWS! CLEAN LIKE NEW PERSON -->
-<div class="screen active" id="signup">
-<div class="center"><div class="logo">Vibe<span>Loop</span></div>
-<h2>Sign up for VibeLoop</h2>
-<p style="color:#aaa;font-size:14px;margin:10px 0">Create a profile, follow other accounts, make your own videos, and more.</p>
-<button class="btn-white" onclick="go('phone')">📱 Use phone or email</button>
-<button class="btn-white" onclick="go('phone')">G Continue with Google</button>
-<button class="btn-white" onclick="go('phone')">f Continue with Facebook</button>
-<!-- NO SELECT ACCOUNT, NO NAME HERE - PRIVACY -->
-<p style="font-size:12px;color:#777;margin-top:15px">By continuing, you agree to Terms of Service and Privacy Policy.</p>
-<p style="margin-top:15px">Already have account? <b style="color:#fe2c55;cursor:pointer" onclick="go('phone')">Log in</b></p>
-</div>
-</div>
+<!-- LOGIN CLEAN - NO CODE -->
+<div class="screen active" id="signup"><div class="center"><div class="logo">Vibe<span>Loop</span></div><h2>Welcome to VibeLoop</h2><p style="color:#aaa">Watch videos. Follow who you like. Create your own.</p><button class="btn-white" onclick="go('phone')">📱 Use phone or email</button><button class="btn-white" onclick="go('phone')">G Continue with Google</button><button class="btn-white" onclick="go('phone')">f Continue with Facebook</button><p style="font-size:12px;color:#777;margin-top:15px">No email code. Just enter and watch.</p></div></div>
+<div class="screen" id="phone"><div class="center"><h2>Enter phone or email</h2><input id="em" placeholder="Phone or Email"><button class="btn-pink" onclick="go('username')">Continue →</button></div></div>
+<div class="screen" id="username"><div class="center"><h2>Choose nickname</h2><input id="un" placeholder="@yourname"><input id="ub" placeholder="Add bio..."><button class="btn-pink" onclick="finish()">Start Watching →</button></div></div>
 
-<div class="screen" id="phone"><div class="center"><h2>Enter phone or email</h2><input id="em" placeholder="Phone or Email"><div id="e1" class="err"></div><button class="btn-pink" onclick="if(document.getElementById('em').value.length<7){document.getElementById('e1').style.display='block';document.getElementById('e1').innerText='❌ Put correct Phone or Email'}else{go('code')}">Next →</button></div></div>
-<div class="screen" id="code"><div class="center"><h2>Enter 6-digit code</h2><p style="color:#aaa">We sent code to you<br><b>DEMO CODE: 123456</b></p><input id="cd" placeholder="123456"><div id="e2" class="err">❌ Wrong Code! Put 123456</div><button class="btn-pink" onclick="if(document.getElementById('cd').value!=='123456'){document.getElementById('e2').style.display='block'}else{go('birthday')}">Next →</button></div></div>
-<div class="screen" id="birthday"><div class="center"><h2>When's your birthday?</h2><p style="color:#aaa">Your birthday won't be shown publicly.</p><input type="date"><button class="btn-pink" onclick="go('username')">Next →</button></div></div>
-<div class="screen" id="username"><div class="center"><h2>Create nickname</h2><p style="color:#aaa">Your name will NOT show to others until you post. Only you see it.</p><input id="un" placeholder="Choose nickname - e.g @vibeking"><input id="ub" placeholder="Add bio..."><button class="btn-pink" onclick="finish()">Sign up & Watch Videos →</button></div></div>
-
-<!-- FOR YOU - FIRST VIDEO PLAYS IMMEDIATELY! YOU FOLLOW NOBODY! -->
+<!-- HOME - FOR YOU -->
 <div class="screen" id="foryou">
-<div class="top"><span>Drama</span><span>Community</span><span>Following</span><span class="on">For You</span><span>🔍</span></div>
-<div class="feed" style="background:linear-gradient(180deg,#87CEEB,#ff5a8a,#333)">
-<div class="info"><h3>@funny_cilan</h3><p style="font-size:13px;margin:5px 0">⚠️ This activity could result in you or others getting hurt.</p><p>🎵 original sound - Playing ▶</p><p style="color:#fe2c55;font-size:12px">● NOW PLAYING - FIRST VIDEO</p></div>
-<div class="side">
-<div class="avatar2">😂<span class="plus" onclick="followMe(this)">+</span></div>
-<div>❤️<small>200.2K</small></div>
-<div>💬<small>1,927</small></div>
-<div>🔖<small>12.4K</small></div>
-<div>↗️<small>132.4K</small></div>
-<div onclick="go('foryou2')">⬇️<small>Next Video</small></div>
+<div class="top"><span onclick="go('following')">Following</span><span class="on">For You</span><span onclick="go('discover')">🔍</span></div>
+<div class="feed"><video autoplay muted loop playsinline controls src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>
+<div class="info"><h3>@funny_cilan</h3><p>First video dey play! 😂 #fyp #comedy</p><p>🎵 original sound - Playing</p></div>
+<div class="side"><div class="avatar2">😂<span class="plus" onclick="followMe(this)">+</span></div><div onclick="like(this)">❤️<small>200.2K</small></div><div onclick="go('comments')">💬<small>1,927</small></div><div>🔖<small>12.4K</small></div><div onclick="alert('Link copied! Share to WhatsApp!')">↗️<small>132.4K</small></div><div onclick="go('foryou2')">⬇️<small>Next</small></div></div></div>
 </div>
-</div>
-</div>
+<div class="screen" id="foryou2"><div class="top"><span onclick="go('following')">Following</span><span class="on">For You</span><span onclick="go('discover')">🔍</span></div><div class="feed"><video autoplay muted loop playsinline controls src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"></video><div class="info"><h3>@danceking</h3><p>Afrobeats challenge 💃 #dance #fyp</p><p>🎵 Afrobeats - Playing</p></div><div class="side"><div class="avatar2">💃<span class="plus" onclick="followMe(this)">+</span></div><div>❤️<small>50K</small></div><div onclick="go('comments')">💬<small>5K</small></div><div>🔖<small>10K</small></div><div>↗️<small>20K</small></div><div onclick="go('foryou')">⬇️<small>Back</small></div></div></div></div>
 
-<div class="screen" id="foryou2">
-<div class="top"><span>Drama</span><span>Community</span><span>Following</span><span class="on">For You</span><span>🔍</span></div>
-<div class="feed" style="background:linear-gradient(180deg,#7b2cff,#fe2c55,#111)">
-<div class="info"><h3>@danceking</h3><p>Afrobeats challenge 💃 #fyp</p><p>🎵 Afrobeats - Playing ▶</p></div>
-<div class="side">
-<div class="avatar2">💃<span class="plus" onclick="followMe(this)">+</span></div>
-<div>❤️<small>50K</small></div><div>💬<small>5K</small></div><div>🔖<small>10K</small></div><div>↗️<small>20K</small></div>
-<div onclick="go('foryou3')">⬇️<small>Next Video</small></div>
-</div>
-</div>
-</div>
+<!-- FOLLOWING - EMPTY LIKE TIKTOK WHEN YOU FOLLOW NOBODY -->
+<div class="screen" id="following"><div style="padding:20px"><div class="top" style="position:relative"><span class="on">Following</span><span onclick="go('foryou')">For You</span></div><div style="text-align:center;padding:40px"><h3>You follow nobody yet</h3><p style="color:#aaa">Follow people from For You to see them here</p><button class="btn-pink" onclick="go('foryou')" style="margin-top:15px">Go to For You →</button></div></div></div>
 
-<div class="screen" id="foryou3">
-<div class="top"><span>Drama</span><span>Community</span><span>Following</span><span class="on">For You</span><span>🔍</span></div>
-<div class="feed" style="background:linear-gradient(180deg,#00c2ff,#111,#fe2c55)">
-<div class="info"><h3>@comedynaija</h3><p>Funniest video 😂 #comedy</p><p>🎵 Comedy - Playing ▶</p></div>
-<div class="side">
-<div class="avatar2">😂<span class="plus" onclick="followMe(this)">+</span></div>
-<div>❤️<small>100K</small></div><div>💬<small>10K</small></div><div>🔖<small>15K</small></div><div>↗️<small>30K</small></div>
-<div onclick="go('foryou')">⬇️<small>Back to First</small></div>
-</div>
-</div>
-</div>
+<!-- DISCOVER - TRENDING -->
+<div class="screen" id="discover"><div style="padding:20px"><input placeholder="🔍 Search users, sounds, hashtags"><h3 style="margin:10px 0">Trending</h3><span class="tag">#fyp 🔥</span><span class="tag">#comedy 😂</span><span class="tag">#dance 💃</span><span class="tag">#afrobeats 🎵</span><span class="tag">#naija 🇳🇬</span><span class="tag">#viral ⭐</span><h3 style="margin:15px 0">Trending Sounds</h3><div class="card"><span>🎵 Afrobeats - Danceking</span><span>›</span></div><div class="card"><span>🎵 Comedy Sound - Funny</span><span>›</span></div><h3>Trending Creators</h3><div class="card"><span><b>@funny_cilan</b><br><small>2M followers</small></span><button class="follow" onclick="this.innerText='Following ✓'">Follow</button></div></div></div>
 
-<!-- FRIENDS - YOU CHOOSE WHO TO FOLLOW -->
-<div class="screen" id="friends"><div style="padding:20px"><h2>Friends</h2><p style="color:#aaa">You follow 0 people. Discover videos and follow who you like!</p><input placeholder="🔍 Search"><div class="card"><span><b>@vibegirl</b><br><small>1.2M followers - Dance</small></span><button class="follow" onclick="this.innerText='Following ✓';this.style.background='#333'">Follow</button></div><div class="card"><span><b>@danceking</b><br><small>500k followers</small></span><button class="follow" onclick="this.innerText='Following ✓';this.style.background='#333'">Follow</button></div><div class="card"><span><b>@funny_cilan</b><br><small>2M followers - Comedy</small></span><button class="follow" onclick="this.innerText='Following ✓';this.style.background='#333'">Follow</button></div></div></div>
+<!-- COMMENTS -->
+<div class="screen" id="comments"><div style="padding:20px"><h3>Comments 1,927 <span style="float:right" onclick="go('foryou')">✕</span></h3><div class="card"><span><b>@user1</b><br>So funny 😂😂</span><span>❤️ 1k</span></div><div class="card"><span><b>@user2</b><br>Na wa! 🔥</span><span>❤️ 500</span></div><input placeholder="Add comment..."><button class="btn-pink" onclick="alert('Comment posted!')">Post Comment</button></div></div>
 
-<div class="screen" id="create"><div style="height:100vh;background:#222;display:flex;flex-direction:column;justify-content:space-between;padding:15px"><div style="display:flex;justify-content:space-between"><span>🎵 Add sound</span><span onclick="go('foryou')">✖️</span></div><div style="text-align:center;font-size:50px">📷<br><small style="font-size:14px">Tap red to record</small></div><div style="text-align:center"><div style="width:75px;height:75px;border-radius:50%;background:#fe2c55;border:5px solid #fff;margin:0 auto" onclick="alert('Video recorded! Posted!');go('foryou')"></div></div></div></div>
-<div class="screen" id="inbox"><div style="padding:20px"><h2>Inbox</h2><div class="card"><span><b>🔔 Welcome</b><br><small>Welcome to VibeLoop! Watch videos and follow who you like</small></span><span>›</span></div></div></div>
+<!-- CREATE - LIKE TIKTOK CAMERA -->
+<div class="screen" id="create"><div style="height:100vh;background:#222;display:flex;flex-direction:column;justify-content:space-between;padding:15px"><div style="display:flex;justify-content:space-between"><span>🎵 Add sound</span><span onclick="go('foryou')">✖️</span></div><div style="text-align:center"><p>15s | 60s | 10min</p><p style="font-size:50px;margin:10px">📷</p><p>Effects | Filters | Beauty</p></div><div style="text-align:center"><div style="width:75px;height:75px;border-radius:50%;background:#fe2c55;border:5px solid #fff;margin:0 auto" onclick="go('post')"></div><p style="margin-top:10px">Tap to record | Upload</p></div></div></div>
+<div class="screen" id="post"><div style="padding:20px"><h2>Post Video</h2><textarea placeholder="Add caption... #fyp #comedy"></textarea><p>Who can watch: Everyone</p><p>Allow comments: ON | Allow Duet: ON | Allow Stitch: ON</p><button class="btn-pink" onclick="alert('Video posted! 🔥');go('foryou')">Post →</button><button class="btn-white" onclick="alert('Saved to Drafts!')">Save as Draft</button></div></div>
 
-<!-- PROFILE - ONLY YOU SEE YOUR NAME, OTHERS SEE ONLY IF YOU POST -->
-<div class="screen" id="profile" style="background:#fff;color:#000">
-<div class="profile-head">
-<div style="display:flex;justify-content:space-between"><span>✏️</span><span>👥 🔔 ☰</span></div>
-<div class="avatar" id="pAv">?</div>
-<h1 id="pName2" style="font-size:28px">Your Profile</h1>
-<p id="pUser2" style="color:#555">@you - Private until you post</p>
-<div class="stats"><div><b id="followCount">0</b><span>Following</span></div><div><b>0</b><span>Followers</span></div><div><b>0</b><span>Likes</span></div></div>
-<span class="bio-btn" onclick="go('editP')">+ Add bio</span>
-</div>
-<div style="text-align:center;padding:40px"><div style="font-size:50px">🖼️</div><h3>What are some good photos you've taken?</h3><br><button style="background:#fe2c55;color:#fff;padding:12px 30px;border-radius:25px;width:auto" onclick="go('create')">Upload</button></div>
-</div>
-<div class="screen" id="editP"><div style="padding:20px"><h2>Edit profile</h2><input id="eU" placeholder="Nickname"><textarea id="eB" placeholder="Bio"></textarea><button class="btn-pink" onclick="saveE()">Save</button></div></div>
+<!-- INBOX -->
+<div class="screen" id="inbox"><div style="padding:20px"><h2>Inbox</h2><div class="card"><span><b>👥 New Followers</b><br><small>Someone followed you</small></span><span>›</span></div><div class="card"><span><b>❤️ Likes</b><br><small>Your video got likes</small></span><span>›</span></div><div class="card"><span><b>💬 Comments</b><br><small>New comment</small></span><span>›</span></div><div class="card"><span><b>✉️ Messages</b><br><small>No new messages</small></span><span>›</span></div><div class="card"><span><b>🔔 System</b><br><small>Welcome to VibeLoop!</small></span><span>›</span></div></div></div>
+
+<!-- PROFILE -->
+<div class="screen" id="profile" style="background:#fff;color:#000"><div style="padding:20px"><div style="display:flex;justify-content:space-between"><span onclick="alert('Invite link copied! Share to WhatsApp!')">👥 Invite</span><span onclick="go('menu')">☰ Menu</span></div><div style="text-align:center"><div style="width:90px;height:90px;border-radius:50%;background:#ddd;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:35px;color:#000" id="pAv">?</div><h1 id="pName2">Your Profile</h1><p id="pUser2" style="color:#555">@you</p><p style="margin:10px 0"><b id="followCount2">0</b> Following | <b>0</b> Followers | <b>0</b> Likes</p><div style="display:flex;gap:10px"><button class="btn-pink" style="flex:1" onclick="go('editP')">Edit profile</button><button class="btn-white" style="flex:1;border:1px solid #ddd" onclick="alert('Link copied!')">Share profile</button></div><p style="margin-top:10px;color:#888">+ Add bio</p></div><div style="display:flex;justify-content:space-around;border-top:1px solid #eee;padding:10px"><span>📹 Videos</span><span>🔒 Private</span><span>🔖 Saved</span><span>❤️ Liked</span></div><div style="text-align:center;padding:30px"><div style="font-size:40px">🖼️</div><h3>Upload your first video</h3><button class="btn-pink" style="width:auto;padding:12px 30px;margin-top:10px" onclick="go('create')">Upload</button></div></div></div>
+
+<!-- MENU + SETTINGS - FULL TIKTOK -->
+<div class="screen" id="menu"><div style="padding:20px"><h2>Menu</h2><p class="sec">Assets</p><div class="card"><span>💰 Balance</span><span>›</span></div><p class="sec">Personal tools</p><div class="card"><span>🕒 Activity center</span><span>›</span></div><div class="card"><span>⬇️ Offline videos</span><span>›</span></div><div class="card"><span>▦ Your QR code</span><span>›</span></div><div class="card"><span>🎵 Your Music</span><span>›</span></div><p class="sec">Creation & business</p><div class="card"><span>🏪 Business Suite</span><span>›</span></div><div class="card"><span>⭐ VibeLoop Studio</span><span>›</span></div><div class="card"><span>🔥 Promote</span><span>›</span></div><div class="card" onclick="go('settings')"><span>⚙️ Settings and privacy</span><span>›</span></div></div></div>
+
+<div class="screen" id="settings"><div style="padding:20px"><h2>Settings and privacy</h2><p class="sec">Activity</p><div class="card"><span>📝 Manage posts</span><span>›</span></div><div class="card"><span>🎬 Content preferences - Manage Topics, Filter Keywords, Refresh For You</span><span>›</span></div><div class="card"><span>📺 LIVE</span><span>›</span></div><div class="card"><span>🔔 Notifications</span><span>›</span></div><div class="card"><span>⏳ Time and well-being - Screen time, Restricted Mode</span><span>›</span></div><div class="card"><span>👪 Family Pairing</span><span>›</span></div><p class="sec">Account</p><div class="card"><span>👤 Account - Phone, Email, Password</span><span>›</span></div><div class="card"><span>🛡️ Security & permissions - 2-step verification, Devices</span><span>›</span></div><p class="sec">Visibility / Privacy</p><div class="card"><span>🔒 Private account - Only approved followers see you</span><span>›</span></div><div class="card"><span>👥 Suggest your account to others</span><span>›</span></div><div class="card"><span>🚫 Blocked accounts</span><span>›</span></div><p class="sec">Interactions</p><div class="card"><span>💬 Comments - Everyone / Friends / No one</span><span>›</span></div><div class="card"><span>@ Mentions</span><span>›</span></div><div class="card"><span>✉️ Direct messages - Everyone / Friends / No one</span><span>›</span></div><div class="card"><span>🔁 Reuse of content - Duet, Stitch, Stickers</span><span>›</span></div><div class="card"><span>⬇️ Downloads - Allow / Not allow</span><span>›</span></div><div class="card"><span>👀 Following list - Who can see</span><span>›</span></div><div class="card"><span>❤️ Liked videos - Everyone / Only me</span><span>›</span></div><p class="sec">Support</p><div class="card"><span>🎧 Help Center</span><span>›</span></div><div class="card"><span>ℹ️ Terms and Policies</span><span>›</span></div><p class="sec">Login</p><div class="card" onclick="go('signup')"><span>🔄 Switch account</span><span>›</span></div><div class="card" onclick="go('signup')"><span>↩️ Log out</span><span>›</span></div><p style="text-align:center;color:#888;margin-top:10px">VibeLoop v1.0 - Clean Like TikTok</p></div></div>
+
+<div class="screen" id="editP"><div style="padding:20px"><h2>Edit profile</h2><input id="eU" placeholder="Name"><textarea id="eB" placeholder="Bio"></textarea><button class="btn-pink" onclick="saveE()">Save</button></div></div>
 
 <div class="bottom">
 <span onclick="go('foryou')"><b>🏠</b>Home</span>
-<span onclick="go('friends')"><b>👥</b>Friends</span>
+<span onclick="go('discover')"><b>🔍</b>Discover</span>
 <span onclick="go('create')"><span class="plus2">+</span></span>
 <span onclick="go('inbox')"><b>💬</b>Inbox</span>
 <span onclick="go('profile')"><b>👤</b>Profile</span>
@@ -135,9 +91,10 @@ button{width:100%;padding:14px;border:none;border-radius:8px;font-weight:700;cur
 <script>
 let following=0;
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function finish(){let u=document.getElementById('un').value;if(u){document.getElementById('pUser2').innerText=u+" - Private until you post";document.getElementById('pName2').innerText=u}go('foryou')}
+function finish(){let u=document.getElementById('un').value;if(u){document.getElementById('pUser2').innerText=u;document.getElementById('pName2').innerText=u}go('foryou')}
 function saveE(){let n=document.getElementById('eU').value;if(n)document.getElementById('pName2').innerText=n;go('profile')}
-function followMe(el){el.innerText='✓';el.style.background='#333';following++;document.getElementById('followCount').innerText=following;alert('You followed this person ✓ - You choose who to follow!')}
+function followMe(el){el.innerText='✓';el.style.background='#333';following++;document.getElementById('followCount2').innerText=following}
+function like(el){el.style.color='#fe2c55';alert('You liked this video ❤️')}
 </script>
 </body>
 </html>
